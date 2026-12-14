@@ -24,7 +24,6 @@ RUN apk add --no-cache libc6-compat
 COPY --chown=node:node package.json package-lock.json ./
 RUN npm ci --omit=dev && npm cache clean --force
 
-COPY --chown=node:node .env ./
 COPY --chown=node:node tsconfig.json ./
 COPY --chown=node:node --from=build /opt/app/dist ./dist
 COPY --chown=node:node --from=build /opt/app/public ./public
